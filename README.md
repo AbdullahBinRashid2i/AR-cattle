@@ -16,8 +16,10 @@ Open [`src/config.js`](./src/config.js). Everything a non-developer is likely to
 
 - `name`, `eyebrow`, and `intro` control the visible copy.
 - `phoneDisplay`, `phoneLink`, `whatsappLink`, and `address` control contact details.
-- `heroImage` and each `images[].src` are replaceable image URLs. Keep the matching `alt` text accurate.
-- `video` is the background video URL.
+- `heroImage` and each `images[].src` point to replaceable files in `public/images/`. Keep the matching `alt` text accurate.
+- `video` points to the edited farm tour in `public/video/ar-farm-tour.mp4`.
+
+The current media set uses the supplied cattle footage: six selected clips, one edited `ar-farm-tour.mp4` montage, and six lightly sharpened still frames for the carousel and gallery. Replace those files with your final media using the same names, or update the paths in `src/config.js`.
 
 For best mobile performance, use compressed `.webp` images around 1600px wide and an H.264 `.mp4` video under 8–12MB. You can replace the placeholder QR graphic in `src/main.jsx` with a real QR image once the final domain is known.
 
