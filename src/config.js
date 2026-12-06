@@ -4,6 +4,7 @@ export const farm = {
   phoneDisplay: '+92 300 123 4567', phoneLink: '+923001234567', whatsappLink: 'https://wa.me/923001234567',
   address: 'Northern Bypass',
   video: '/video/ar-farm-tour.mp4',
+  heroVideo: '/video/hero-farm-edit.mp4',
   heroImage: '/images/farm-01.jpg',
   images: [
     { src: '/images/farm-01.jpg', alt: 'Cattle resting outdoors in a sunny farm yard', label: 'The outdoor herd' },
