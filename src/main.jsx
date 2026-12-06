@@ -1,0 +1,46 @@
+import React, { useEffect, useRef, useState } from 'react'
+import { createRoot } from 'react-dom/client'
+import { farm } from './config'
+import './styles.css'
+
+const Arrow = ({ direction = '→' }) => <span className="arrow" aria-hidden="true">{direction}</span>
+
+function Header({ gallery = false }) {
+  return <header className="site-header"><a className="brand" href="/" aria-label="AR Cattle Farm home"><span className="brand-monogram">AR</span><span><strong>AR Cattle Farm</strong><small>A venture of AR Enterprises</small></span></a><nav aria-label="Primary navigation"><a href={gallery ? '/' : '#about'}>About</a><a href={gallery ? '/' : '#visit'}>Visit us</a><a className="nav-button" href={gallery ? '/' : '/gallery'}>{gallery ? 'Home' : 'Gallery'} <Arrow /></a></nav></header>
+}
+
+function Reveal({ children, className = '' }) {
+  const ref = useRef(null); const [visible, setVisible] = useState(false)
+  useEffect(() => { const obs = new IntersectionObserver(([entry]) => { if (entry.isIntersecting) { setVisible(true); obs.disconnect() } }, { threshold: .1 }); if (ref.current) obs.observe(ref.current); return () => obs.disconnect() }, [])
+  return <div ref={ref} className={`reveal ${visible ? 'is-visible' : ''} ${className}`}>{children}</div>
+}
+
+function Coverflow() {
+  const [active, setActive] = useState(0); const [drag, setDrag] = useState(0); const [isDragging, setIsDragging] = useState(false); const [lightbox, setLightbox] = useState(null); const start = useRef(null)
+  const total = farm.images.length
+  const move = (step) => setActive((current) => (current + step + total) % total)
+  const onPointerDown = (event) => { start.current = event.clientX; setIsDragging(true); event.currentTarget.setPointerCapture?.(event.pointerId) }
+  const onPointerMove = (event) => { if (start.current !== null) setDrag(event.clientX - start.current) }
+  const onPointerUp = () => { if (Math.abs(drag) > 38) move(drag < 0 ? 1 : -1); setDrag(0); setIsDragging(false); start.current = null }
+  useEffect(() => { const key = (event) => { if (event.key === 'ArrowRight') move(1); if (event.key === 'ArrowLeft') move(-1); if (event.key === 'Escape') setLightbox(null) }; window.addEventListener('keydown', key); return () => window.removeEventListener('keydown', key) }, [])
+  return <>
+    <div className={`coverflow ${isDragging ? 'dragging' : ''}`} tabIndex="0" aria-label="Farm photographs carousel" onPointerDown={onPointerDown} onPointerMove={onPointerMove} onPointerUp={onPointerUp} onPointerCancel={onPointerUp}>
+      {farm.images.map((image, index) => { let offset = index - active; if (offset > total / 2) offset -= total; if (offset < -total / 2) offset += total; const visible = Math.abs(offset) <= 2; const step = typeof window !== 'undefined' && window.innerWidth < 700 ? window.innerWidth * .49 : 275; const x = offset * step + drag; const scale = offset === 0 ? 1 : .78; const baseRotation = offset === 0 ? 0 : offset < 0 ? -7 : 7; const liveRotation = baseRotation + drag * (offset === 0 ? .045 : .012); return <button key={image.src} className={`cover-card ${offset === 0 ? 'active' : ''} ${visible ? '' : 'hidden-card'}`} style={{ '--x': `${x}px`, '--scale': scale, '--rotate': `${liveRotation}deg`, '--depth': 20 - Math.abs(offset) }} onClick={() => offset === 0 && Math.abs(drag) < 8 ? setLightbox(image) : setActive((active + offset + total) % total)} aria-label={`${image.label}. ${offset === 0 ? 'Open image' : 'Make active'}`}><img src={image.src} alt={image.alt} draggable="false" /><span>{image.label}</span></button> })}
+    </div>
+    {lightbox && <div className="lightbox" role="dialog" aria-modal="true" aria-label="Expanded farm photograph" onClick={() => setLightbox(null)}><button className="lightbox-close" onClick={() => setLightbox(null)} aria-label="Close image">×</button><img src={lightbox.src} alt={lightbox.alt} onClick={(event) => event.stopPropagation()} /><p>{lightbox.label}</p></div>}
+  </>
+}
+
+function Home() { return <><Header /><main>
+  <section className="hero"><div className="hero-heading"><p className="overline">{farm.eyebrow}</p><h1>Good land.<br /><em>Good care.</em></h1><p className="hero-intro">A quiet, considered cattle farm in Punjab — where patience, good land and daily care come together.</p></div><Coverflow /><div className="hero-note"><span>Swipe or use the arrows to explore</span><span>AR / 01</span></div></section>
+  <section className="statement section-pad" id="about"><Reveal><div className="section-label"><span>Our approach</span><span>01 / 04</span></div><div className="statement-grid"><h2>Good work<br /><em>speaks quietly.</em></h2><div className="body-copy"><p className="large-copy">{farm.intro}</p><p>From first light over the fields to the last check of the day, the farm is looked after with patience and practical care.</p><a className="under-link" href="/gallery">See the gallery <Arrow /></a></div></div></Reveal></section>
+  <section className="heritage-strip"><div><strong>Punjab</strong><span>Warm earth, open sky</span></div><div><strong>01</strong><span>Family-run operation</span></div><div><strong>Care</strong><span>In every detail</span></div></section>
+  <section className="field-story section-pad"><Reveal><div className="section-label"><span>Life at the farm</span><span>02 / 04</span></div><div className="story-heading"><h2>Made for<br /><em>the long view.</em></h2><p>There is a rhythm to a well-run farm. The land, the animals and the people who care for them all have room to do what they do best.</p></div></Reveal><div className="editorial-gallery"><Reveal className="editorial-image image-large"><img src={farm.images[1].src} alt={farm.images[1].alt} loading="lazy" /><p>The land</p></Reveal><Reveal className="editorial-image image-small"><img src={farm.images[2].src} alt={farm.images[2].alt} loading="lazy" /><p>The animals</p></Reveal><Reveal className="editorial-image image-wide"><img src={farm.images[4].src} alt={farm.images[4].alt} loading="lazy" /><p>Everyday care</p></Reveal></div><div className="center-button"><a className="button button-outline" href="/gallery">View all photographs <Arrow /></a></div></section>
+  <section className="video-section"><video autoPlay muted loop playsInline poster={farm.heroImage} aria-label="Cattle moving through a field"><source src={farm.video} type="video/mp4" /></video><div className="video-copy"><p className="overline overline-light">A working day</p><h2>There is time<br /><em>for things to grow.</em></h2></div></section>
+  <section className="visit section-pad" id="visit"><Reveal><div className="section-label"><span>Come and see us</span><span>03 / 04</span></div><div className="visit-grid"><div><h2>You are<br /><em>welcome here.</em></h2><p className="visit-copy">We welcome visitors, friends and fellow business owners by arrangement.</p></div><div className="visit-card"><div className="qr" aria-label="QR code placeholder"><span>AR</span></div><div><p className="card-label">Find the farm</p><p>{farm.address}</p><p className="muted">Visits by arrangement</p></div></div></div><div className="contact-row"><div><span className="card-label">Speak with us</span><a href={`tel:${farm.phoneLink}`}>{farm.phoneDisplay}</a></div><div><span className="card-label">WhatsApp</span><a href={farm.whatsappLink}>Start a conversation <Arrow /></a></div></div></Reveal></section>
+</main><Footer /></> }
+
+function Gallery() { return <><Header gallery /><main className="gallery-page"><section className="gallery-intro section-pad"><p className="overline">AR Cattle Farm / Gallery</p><h1>The farm,<br /><em>as it is.</em></h1><p>Animals, open land and the steady work of keeping both in good order.</p></section><section className="gallery-grid section-pad">{farm.images.map((image, i) => <Reveal key={image.src} className={`gallery-item gallery-${i + 1}`}><img src={image.src} alt={image.alt} loading={i < 2 ? 'eager' : 'lazy'} /><div><span>0{i + 1}</span><p>{image.label}</p></div></Reveal>)}</section></main><Footer /></> }
+function Footer() { return <footer><div className="footer-brand"><span>AR</span> Cattle Farm</div><p>{farm.eyebrow}<br /><small>Punjab, Pakistan</small></p><a href="#top">Back to top ↑</a></footer> }
+function App() { return window.location.pathname === '/gallery' ? <Gallery /> : <Home /> }
+createRoot(document.getElementById('root')).render(<App />)
