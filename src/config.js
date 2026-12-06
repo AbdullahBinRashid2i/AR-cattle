@@ -2,7 +2,7 @@ export const farm = {
   name: 'AR Cattle Farm', eyebrow: 'A venture of AR Enterprises', siteUrl: 'https://ar-cattle-farm.vercel.app/',
   intro: 'Raised with patience. Run with purpose. A modern cattle farm built on the simple belief that good work shows.',
   phoneDisplay: '+92 300 123 4567', phoneLink: '+923001234567', whatsappLink: 'https://wa.me/923001234567',
-  address: 'AR Cattle Farm, Main Farm Road, Lahore, Pakistan',
+  address: '23GG+9CX Surjani Town, Karachi, Pakistan',
   video: '/video/ar-farm-tour.mp4',
   heroImage: '/images/farm-01.jpg',
   images: [

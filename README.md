@@ -37,4 +37,4 @@ The site is a static build, so no database or environment variables are required
 
 ## Creative direction
 
-The revised direction is mature and established: a Paris-influenced editorial layout translated through Pakistani materials and atmosphere — parchment, Lahore brick, warm stone, tobacco ink and brass. Typography is restrained, photography is treated like a hospitality brochure, and the copy is direct rather than trendy. The site never shows prices or inventory language, so it stays a digital showroom rather than a shop.
+The revised direction is mature and established: a Paris-influenced editorial layout translated through Karachi materials and atmosphere — parchment, clay brick, warm stone, tobacco ink and brass. Typography is restrained, photography is treated like a hospitality brochure, and the copy is direct rather than trendy. The site never shows prices or inventory language, so it stays a digital showroom rather than a shop.
