@@ -17,8 +17,12 @@ function Reveal({ children, className = '' }) {
 }
 
 function MediaModal({ media, onClose }) {
+  const swipeStart = useRef(null)
   useEffect(() => { const key = (event) => event.key === 'Escape' && onClose(); window.addEventListener('keydown', key); return () => window.removeEventListener('keydown', key) }, [onClose])
-  return <div className="media-modal" role="dialog" aria-modal="true" aria-label={media.type === 'video' ? 'Expanded farm video' : 'Expanded farm photograph'} onClick={onClose}><div className="media-modal-card" onClick={(event) => event.stopPropagation()}>{media.type === 'video' ? <video controls autoPlay playsInline poster={media.poster} onDoubleClick={onClose}><source src={media.src} type="video/mp4" /></video> : <img src={media.src} alt={media.alt} onDoubleClick={onClose} /> }<p>{media.label}</p></div></div>
+  const onMediaDown = (event) => { swipeStart.current = event.clientX }
+  const onMediaUp = (event) => { if (swipeStart.current !== null && Math.abs(event.clientX - swipeStart.current) > 55) onClose(); swipeStart.current = null }
+  const mediaProps = { onDoubleClick: onClose, onPointerDown: onMediaDown, onPointerUp: onMediaUp, onPointerCancel: () => { swipeStart.current = null } }
+  return <div className="media-modal" role="dialog" aria-modal="true" aria-label={media.type === 'video' ? 'Expanded farm video' : 'Expanded farm photograph'} onClick={onClose}><div className="media-modal-card" onClick={(event) => event.stopPropagation()}>{media.type === 'video' ? <video controls autoPlay playsInline poster={media.poster} {...mediaProps}><source src={media.src} type="video/mp4" /></video> : <img src={media.src} alt={media.alt} {...mediaProps} /> }<p>{media.label}</p></div></div>
 }
 
 function Coverflow() {
