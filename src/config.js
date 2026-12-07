@@ -1,8 +1,8 @@
 export const farm = {
   name: 'AR Cattle Farm', eyebrow: 'A venture of AR Enterprises', siteUrl: 'https://ar-cattle-farm.vercel.app/',
   intro: 'Raised with patience. Run with purpose. A modern cattle farm built on the simple belief that good work shows.',
-  phoneDisplay: '0300 2316546', phoneLink: '+923002316546', whatsappLink: 'https://wa.me/923002316546',
-  address: 'Northern Bypass',
+  phoneDisplay: '0300 2316546', phoneLink: '+923002316546', whatsappLink: 'https://wa.me/923002316546?text=Assalam-o-Alaikum%2C%20I%27d%20like%20to%20inquire%20about%20visiting%20AR%20Cattle%20Farm.',
+  address: 'Northern Bypass, Karachi', mapsUrl: 'https://www.google.com/maps/search/?api=1&query=Northern+Bypass%2C+Karachi',
   video: '/video/ar-farm-tour.mp4',
   heroVideo: '/video/hero-farm-edit.mp4',
   heroImage: '/images/farm-01.jpg',
